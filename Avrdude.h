@@ -1,8 +1,9 @@
 #include <QProcess>
+#include "Window.h"
 
 class Avrdude {
     public:
         Avrdude();
-        void runCommand(QObject *parent, QStringList args, void (*handler));
+        void runCommand(QStringList args, Window *parent);
         
 };

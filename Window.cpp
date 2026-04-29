@@ -18,7 +18,7 @@ Window::Window(QWidget *parent) : QMainWindow() {
     setCentralWidget(central);
 
     
-    QLabel *label = new QLabel("label");
+    label = new QLabel("label");
     layout->addWidget(label);
     
     QLineEdit *argsEdit = new QLineEdit;
@@ -31,18 +31,17 @@ Window::Window(QWidget *parent) : QMainWindow() {
     
     
     
-    Avrdude *Program;
-    connect(runButton, &QPushButton::clicked, this, [central, argsEdit, label, Program]() {
-            Program->runCommand(central, argsEdit->text().split(" "), [=] {
-
-            });
-            // label->setText(response);
+    Avrdude *Program = new Avrdude;
+    connect(runButton, &QPushButton::clicked, this, [this, argsEdit, Program]() {
+            Program->runCommand(argsEdit->text().split(" "), this);
     });
-    
 
-    // QString response = Program.runCommand(label, ((QString)"-c usbasp -p m8535").split(" "));
-    
-    // qDebug() << response;
-    // label->setText(response);
+}
 
+void Window::clearConsole() {
+    this->label->clear();
+}
+
+void Window::updateConsole(QString text) {
+    this->label->setText(this->label->text() + text);
 }

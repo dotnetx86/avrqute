@@ -7,10 +7,14 @@ Avrdude::Avrdude() {
     
 }
 
-void Avrdude::runCommand(QObject *parent, QStringList args, void (*handler)) {
+void Avrdude::runCommand(QStringList args, Window *parent) {
+    parent->clearConsole();
+
     QProcess *process = new QProcess(parent);
     process->start("avrdude", args);
     
-    QObject::connect(process, &QProcess::readyReadStandardError, handler);
+    QObject::connect(process, &QProcess::readyReadStandardError, [process, parent]() {
+        parent->updateConsole(process->readAllStandardError());
+    });
 
 }
